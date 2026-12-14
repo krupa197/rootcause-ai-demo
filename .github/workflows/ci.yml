@@ -1,0 +1,31 @@
+# Python CI for the RootCause AI demo repository.
+# Push this folder as its own public GitHub repo, then break it on purpose
+# (see demo_repo/README.md) to create real, reproducible failures.
+name: Python CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # allows manual "Run workflow" button in the Actions tab
+
+jobs:
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest -v
